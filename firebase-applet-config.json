@@ -3,10 +3,10 @@
   "appId": "1:93752917414:web:3f72695a92974dfeb66367",
   "apiKey": "AIzaSyD919cbTmHixkWLJU0T6Z0sEPQbpB3ELYQ",
   "authDomain": "zany-intelligence-b5zxv.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-apprsnspl7-4b220a9a-2beb-4fee-9af7-72a1a0c06164",
   "storageBucket": "zany-intelligence-b5zxv.firebasestorage.app",
   "messagingSenderId": "93752917414",
   "measurementId": "",
   "oAuthClientId": "93752917414-oj3d5fmaj2micm902gjeeohpobg0b4jm.apps.googleusercontent.com",
-  "recaptchaSiteKey": "",
-  "firestoreDatabaseId": "ai-studio-apprsnspl7-4b220a9a-2beb-4fee-9af7-72a1a0c06164"
+  "recaptchaSiteKey": ""
 }
