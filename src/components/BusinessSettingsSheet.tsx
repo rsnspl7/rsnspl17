@@ -2,6 +2,7 @@ import { Loader2, LogOut, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { formatRateClean } from '../data/gstCalculator';
 import type { SellerProfile } from '../data/models';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface BusinessSettingsSheetProps {
   profile: SellerProfile | null;
@@ -217,6 +218,8 @@ export function BusinessSettingsSheet({
         >
           {isSaving ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Save Profile'}
         </button>
+
+        <PWAInstallButton variant="outlined" />
 
         <div className="h-px bg-[var(--color-outline-variant)] my-1" />
 

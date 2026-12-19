@@ -1,5 +1,6 @@
 import { Cloud, Loader2, Percent, Table2 } from 'lucide-react';
 import { useState } from 'react';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface AuthScreenProps {
   onSignIn: () => Promise<void>;
@@ -154,6 +155,7 @@ export function AuthScreen({ onSignIn, isSigningIn, errorMessage }: AuthScreenPr
             Google Drive access is used only to create and update spreadsheets created by Rajesh
             Store.
           </p>
+          <PWAInstallButton variant="outlined" className="mt-3" />
         </div>
       </div>
     </div>

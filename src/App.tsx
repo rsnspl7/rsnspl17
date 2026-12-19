@@ -2,6 +2,7 @@ import type { User } from 'firebase/auth';
 import { Loader2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { AuthScreen } from './components/AuthScreen';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { SalesRegisterScreen } from './components/SalesRegisterScreen';
 import { signInWithGoogle, subscribeAuthState } from './lib/firebase';
 
@@ -56,21 +57,32 @@ export function App() {
 
   if (isCheckingAuth) {
     return (
-      <div className="min-h-screen w-full flex items-center justify-center bg-[var(--color-background)]">
-        <Loader2 className="w-7 h-7 animate-spin text-[var(--color-primary)]" />
-      </div>
+      <>
+        <div className="min-h-screen w-full flex items-center justify-center bg-[var(--color-background)]">
+          <Loader2 className="w-7 h-7 animate-spin text-[var(--color-primary)]" />
+        </div>
+        <OfflineIndicator />
+      </>
     );
   }
 
   if (!user) {
     return (
-      <AuthScreen
-        onSignIn={handleSignIn}
-        isSigningIn={isSigningIn}
-        errorMessage={authError}
-      />
+      <>
+        <AuthScreen
+          onSignIn={handleSignIn}
+          isSigningIn={isSigningIn}
+          errorMessage={authError}
+        />
+        <OfflineIndicator />
+      </>
     );
   }
 
-  return <SalesRegisterScreen key={user.uid} user={user} />;
+  return (
+    <>
+      <SalesRegisterScreen key={user.uid} user={user} />
+      <OfflineIndicator />
+    </>
+  );
 }
