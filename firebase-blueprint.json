@@ -1,0 +1,235 @@
+{
+  "entities": {
+    "SellerProfile": {
+      "title": "SellerProfile",
+      "description": "Tea leaf seller business profile used for invoice defaults and Excel GST export headers.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "businessName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Trade or legal name of the tea leaf seller (1-120 chars)."
+        },
+        "gstin": {
+          "type": "string",
+          "maxLength": 15,
+          "description": "Optional 15-character Indian GSTIN."
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Optional business address or garden name."
+        },
+        "defaultRate": {
+          "type": "number",
+          "description": "Default tea leaf sale rate per kg in INR."
+        },
+        "billPrefix": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Invoice numbering prefix, e.g. RS/26-27/."
+        },
+        "hsnCode": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Optional HSN code for tea leaves (default 0902)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "businessName",
+        "defaultRate",
+        "billPrefix",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SaleEntry": {
+      "title": "SaleEntry",
+      "description": "Single monthly GST sales invoice entry for tea leaves with 2.5% CGST and 2.5% SGST.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "monthKey": {
+          "type": "string",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])$",
+          "description": "Reporting month in YYYY-MM format."
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "description": "Invoice date in YYYY-MM-DD format matching monthKey."
+        },
+        "billNo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Invoice / bill number (1-40 chars)."
+        },
+        "buyerName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Optional buyer or party name (0-100 chars)."
+        },
+        "qtyKg": {
+          "type": "number",
+          "description": "Quantity of tea leaves sold in kilograms (> 0)."
+        },
+        "rate": {
+          "type": "number",
+          "description": "Rate per kilogram in INR (> 0)."
+        },
+        "taxableAmount": {
+          "type": "number",
+          "description": "Calculated taxable value (qtyKg * rate) rounded to 2 decimals."
+        },
+        "cgstAmount": {
+          "type": "number",
+          "description": "Calculated CGST @ 2.5% rounded to 2 decimals."
+        },
+        "sgstAmount": {
+          "type": "number",
+          "description": "Calculated SGST @ 2.5% rounded to 2 decimals."
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Grand invoice total (taxable + CGST + SGST) rounded to 2 decimals."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "monthKey",
+        "date",
+        "billNo",
+        "qtyKg",
+        "rate",
+        "taxableAmount",
+        "cgstAmount",
+        "sgstAmount",
+        "totalAmount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ItcMonthRecord": {
+      "title": "ItcMonthRecord",
+      "description": "Per-month opening ITC balances and GTA RCM 5% freight details.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "monthKey": {
+          "type": "string",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+        },
+        "openingIgst": { "type": "number" },
+        "openingCgst": { "type": "number" },
+        "openingSgst": { "type": "number" },
+        "rcmDate": { "type": "string", "maxLength": 10 },
+        "rcmBillNo": { "type": "string", "maxLength": 40 },
+        "rcmSupplierName": { "type": "string", "maxLength": 100 },
+        "rcmTaxableAmount": { "type": "number" },
+        "rcmIgstAmount": { "type": "number" },
+        "rcmNotes": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "monthKey",
+        "openingIgst",
+        "openingCgst",
+        "openingSgst",
+        "rcmTaxableAmount",
+        "rcmIgstAmount",
+        "updatedAt"
+      ]
+    },
+    "PurchaseItcEntry": {
+      "title": "PurchaseItcEntry",
+      "description": "Monthly GSTR-2B inward purchase ITC bill or direct month ITC adjustment.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "monthKey": {
+          "type": "string",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+        },
+        "supplierGstin": { "type": "string", "maxLength": 15 },
+        "supplierName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "invoiceNo": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "invoiceDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+        },
+        "invoiceType": { "type": "string", "maxLength": 30 },
+        "placeOfSupply": { "type": "string", "maxLength": 50 },
+        "taxableValue": { "type": "number" },
+        "igstAmount": { "type": "number" },
+        "cgstAmount": { "type": "number" },
+        "sgstAmount": { "type": "number" },
+        "invoiceValue": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "monthKey",
+        "supplierName",
+        "invoiceNo",
+        "invoiceDate",
+        "taxableValue",
+        "igstAmount",
+        "cgstAmount",
+        "sgstAmount",
+        "invoiceValue",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/SellerProfile" },
+      "description": "Per-user tea leaf seller business profile and invoice defaults."
+    },
+    "/users/{userId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/SaleEntry" },
+      "description": "Per-user monthly GST sales invoices for tea leaves."
+    },
+    "/users/{userId}/itcMonths/{monthKey}": {
+      "schema": { "$ref": "#/entities/ItcMonthRecord" },
+      "description": "Per-user monthly opening ITC balances and GTA RCM freight entry."
+    },
+    "/users/{userId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/PurchaseItcEntry" },
+      "description": "Per-user monthly GSTR-2B inward purchases and direct ITC entries."
+    }
+  }
+}

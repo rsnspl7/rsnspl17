@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus_jakarta_sans.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains_mono.ttf') format('truetype');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --color-primary: #1b4332;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #d6eadf;
+  --color-on-primary-container: #0a2419;
+
+  --color-secondary: #b07d2b;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fdf2da;
+  --color-on-secondary-container: #3a2400;
+
+  --color-tertiary: #2d6a4f;
+  --color-background: #f8f7f2;
+  --color-on-background: #181c19;
+  --color-surface: #ffffff;
+  --color-surface-variant: #eeece4;
+  --color-on-surface: #181c19;
+  --color-on-surface-variant: #4f5751;
+  --color-outline: #cfcac0;
+  --color-outline-variant: #e3dfd5;
+
+  --color-error: #b3261e;
+  --color-on-error: #ffffff;
+  --color-error-container: #f9dedc;
+  --color-on-error-container: #410e0b;
+
+  --color-summary-strip: #fdf6e7;
+  --color-summary-strip-border: #e6ce9a;
+  --color-hero-start: #163a2b;
+  --color-hero-end: #23553f;
+  --color-hero-text: #ffffff;
+  --color-hero-muted: #cde2d6;
+  --color-hero-gold: #f2cc78;
+
+  /* Plain Matrix & Spreadsheet tokens */
+  --matrix-surface: #ffffff;
+  --matrix-header-bg: #f3f4f3;
+  --matrix-border: #cfd4d0;
+  --matrix-input-border: #b8bfb9;
+  --matrix-input-focus: #146c38;
+  --matrix-text: #1a1e1b;
+  --matrix-muted: #5a625c;
+  --matrix-red: #b3261e;
+  --matrix-green: #146c38;
+
+  --sheet-row-even: #ffffff;
+  --sheet-row-odd: #f8f9f8;
+  --sheet-accent: #145334;
+}
+
+.dark {
+  --color-primary: #81c9a2;
+  --color-on-primary: #062e1d;
+  --color-primary-container: #1a4331;
+  --color-on-primary-container: #d1f2df;
+
+  --color-secondary: #e9c46a;
+  --color-on-secondary: #3f2b00;
+  --color-secondary-container: #5a400d;
+  --color-on-secondary-container: #ffeab3;
+
+  --color-tertiary: #95d5b2;
+  --color-background: #111714;
+  --color-on-background: #e3e7e3;
+  --color-surface: #18201b;
+  --color-surface-variant: #232e27;
+  --color-on-surface: #e3e7e3;
+  --color-on-surface-variant: #b6bfb8;
+  --color-outline: #3e4a42;
+  --color-outline-variant: #2b362f;
+
+  --color-error: #f2b8b5;
+  --color-on-error: #601410;
+  --color-error-container: #8c1d18;
+  --color-on-error-container: #f9dedc;
+
+  --color-summary-strip: #2b2415;
+  --color-summary-strip-border: #6b5322;
+  --color-hero-start: #163628;
+  --color-hero-end: #214b38;
+  --color-hero-text: #f3f6f3;
+  --color-hero-muted: #bad2c4;
+  --color-hero-gold: #efc96e;
+
+  /* Plain Matrix & Spreadsheet tokens */
+  --matrix-surface: #171b18;
+  --matrix-header-bg: #212622;
+  --matrix-border: #39413b;
+  --matrix-input-border: #4b554e;
+  --matrix-input-focus: #81c995;
+  --matrix-text: #ecefec;
+  --matrix-muted: #9ea8a0;
+  --matrix-red: #ff8a80;
+  --matrix-green: #81c995;
+
+  --sheet-row-even: #171b18;
+  --sheet-row-odd: #1d221e;
+  --sheet-accent: #81c995;
+}
+
+@theme inline {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.ledger-num {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.font-mono-tab {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Official Google Sign-In Material button styling accents */
+.gsi-material-button {
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 120ms ease;
+}
+.gsi-material-button:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
